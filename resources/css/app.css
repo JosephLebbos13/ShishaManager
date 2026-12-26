@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        background-color: #111111;
+        color: #f5f5f5;
+    }
+}
+@layer base {
+    select:focus {
+        border-color: #DC2626 !important;
+        --tw-ring-color: #DC2626 !important;
+        outline-color: #DC2626 !important;
+    }
+    select option:hover {
+        background-color: #DC2626 !important;
+        color: white !important;
+    }
+    input:focus,
+    select:focus {
+        border-color: #DC2626 !important;
+        --tw-ring-color: #DC2626 !important;
+        outline-color: #DC2626 !important;
+    }
+}
+@layer base {
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px #292929 inset !important;
+        -webkit-text-fill-color: #ffffff !important;
+        caret-color: #ffffff;
+        transition: background-color 9999s ease-in-out 0s;
+    }
+}
