@@ -60,6 +60,9 @@ Route::post('/orders/history/clear', [OrderHistoryController::class, 'clear'])
 Route::get('/pickups', [PickupController::class, 'index'])
     ->name('pickups.index');
 
+Route::get('/pickups/pdf', [PickupController::class, 'downloadPdf'])
+    ->name('pickups.pdf');
+
 Route::post('/pickups', [PickupController::class, 'store'])
     ->name('pickups.store');
 

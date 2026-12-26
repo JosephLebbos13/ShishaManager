@@ -20,8 +20,24 @@
                 </div>
             @endif
 
+            <div class="mb-5 flex justify-end">
+                <a href="{{ route('pickups.pdf') }}"
+                   class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg shadow-md border border-red-700 transition"
+                   style="background-color: #DC2626; color: white;">
+                    Download PDF
+                </a>
+            </div>
+
             <form method="POST" action="{{ route('pickups.store') }}">
                 @csrf
+
+                @php
+                    $allOrders = $orders->flatten();
+
+                    $orderNumbers = $allOrders->values()->mapWithKeys(function ($order, $index) {
+                        return [$order->id => $index + 1];
+                    });
+                @endphp
 
                 @forelse ($orders as $customerOrders)
 
@@ -40,7 +56,7 @@
                                 <div class="flex justify-between items-center mb-3">
                                     <div>
                                         <p class="font-bold text-white text-base">
-                                            Order #{{ $order->id }}
+                                            Order #{{ $orderNumbers[$order->id] }}
                                         </p>
 
                                         <p class="text-sm text-gray-400">
