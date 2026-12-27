@@ -22,6 +22,7 @@
 
             <div class="mb-5 flex justify-end">
                 <a href="{{ route('pickups.pdf') }}"
+                   id="download-pickups-pdf"
                    class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg shadow-md border border-red-700 transition"
                    style="background-color: #DC2626; color: white;">
                     Download PDF
@@ -119,4 +120,43 @@
 
         </div>
     </div>
+
+    <script>
+        document.getElementById('download-pickups-pdf')?.addEventListener('click', async function (event) {
+            if (!navigator.share || !navigator.canShare) {
+                return;
+            }
+            event.preventDefault();
+            const button = this;
+            const originalText = button.textContent;
+            try {
+                button.textContent = 'Preparing PDF...';
+                const response = await fetch(button.href);
+                if (!response.ok) {
+                    throw new Error('PDF generation failed.');
+                }
+                const blob = await response.blob();
+                const file = new File(
+                    [blob],
+                    'pending-pickups.pdf',
+                    { type: 'application/pdf' }
+                );
+                if (navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Pending Pickups'
+                    });
+                } else {
+                    window.location.href = button.href;
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    alert('Could not share the PDF. Please try again.');
+                    console.error(error);
+                }
+            } finally {
+                button.textContent = originalText;
+            }
+        });
+    </script>
 </x-app-layout>

@@ -5,57 +5,68 @@
     <meta charset="UTF-8">
     <title>Pending Pickups</title>
 
+    
     <style>
+        @page {
+            size: A5 portrait;
+            margin: 12mm;
+        }
+
         body {
             font-family: DejaVu Sans, sans-serif;
             color: #222;
-            font-size: 13px;
-        }
-
-        .customer h2,
-        .item {
-            text-align: right;
+            font-size: 11px;
+            margin: 0;
         }
 
         h1 {
             text-align: center;
-            margin-bottom: 25px;
+            font-size: 19px;
+            margin: 0 0 16px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #333;
         }
 
         h2 {
-            font-size: 17px;
-            margin-bottom: 10px;
+            font-size: 14px;
+            margin: 0 0 8px 0;
             border-bottom: 1px solid #999;
-            padding-bottom: 6px;
+            padding-bottom: 5px;
+            text-align: right;
         }
 
         .customer {
-            margin-bottom: 25px;
+            margin-bottom: 14px;
             page-break-inside: avoid;
         }
 
         .order {
             border: 1px solid #ccc;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 5px;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+            border-radius: 4px;
+            page-break-inside: avoid;
         }
 
         .order-title {
             font-weight: bold;
-            margin-bottom: 8px;
+            font-size: 11px;
+            margin-bottom: 5px;
         }
 
         .item {
-            margin: 4px 0;
+            text-align: right;
+            font-size: 11px;
+            margin: 3px 0;
         }
 
         .empty {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 35px;
             color: #777;
         }
     </style>
+
 </head>
 <body>
 
@@ -77,14 +88,12 @@
 
         <div class="customer">
 
-            <h2>{{ $customer->name }}</h2>
-
             @foreach ($customerOrders as $order)
 
                 <div class="order">
 
                     <div class="order-title">
-                        Order #{{ $orderNumbers[$order->id] }}
+                        {{ $customer->name }}
                     </div>
 
                     @foreach ($order->items as $item)
