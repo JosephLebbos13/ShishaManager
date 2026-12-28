@@ -188,7 +188,7 @@
                                             <p class="text-gray-400">
                                                 Delivery:
                                                 <span class="font-medium">
-                                                    {{ $order->has_delivery ? number_format($order->delivery_fee) . ' LBP' : 'No delivery' }}
+                                                    {{ $order->has_delivery ? 'Long Distance' : 'No delivery' }}
                                                 </span>
                                             </p>
                                         </div>

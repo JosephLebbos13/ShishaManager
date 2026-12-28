@@ -167,10 +167,10 @@
                         y: {
                             beginAtZero: true,
                             min: 0,
-                            max: 200,
+                            max: 150,
                             ticks: {
                                 color: '#cccccc',
-                                stepSize: 20
+                                stepSize: 15
                             },
                             grid: {
                                 color: '#383838'
@@ -186,15 +186,15 @@
                 data: {
                     labels: labels,
                     datasets: [{
-                            label: 'Income (Thousands LBP)',
-                            data: @json($dailyLbpIncome).map(value => value / 1000),
+                            label: 'Income (Millions LBP)',
+                            data: @json($dailyLbpIncome).map(value => value / 1000000),
                             borderColor: '#22c55e',
                             backgroundColor: '#22c55e',
                             tension: 0.3
                         },
                         {
-                            label: 'Expenses (Thousands LBP)',
-                            data: @json($dailyLbpExpenses).map(value => value / 1000),
+                            label: 'Expenses (Millions LBP)',
+                            data: @json($dailyLbpExpenses).map(value => value / 1000000),
                             borderColor: '#ef4444',
                             backgroundColor: '#ef4444',
                             tension: 0.3
@@ -208,10 +208,10 @@
                         y: {
                             beginAtZero: true,
                             min: 0,
-                            max: 5000,
+                            max: 15,
                             ticks: {
                                 color: '#cccccc',
-                                stepSize: 500
+                                stepSize: 1.5
                             },
                             grid: {
                                 color: '#383838'

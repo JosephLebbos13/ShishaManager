@@ -86,8 +86,11 @@
 
                                     @if ($order->has_delivery)
                                         <p>
-                                            Long-distance delivery:
-                                            {{ number_format($order->delivery_fee) }} LBP
+                                            Delivery: Long Distance
+                                        </p>
+                                    @else
+                                        <p>
+                                            Delivery: No delivery
                                         </p>
                                     @endif
 

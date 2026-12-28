@@ -101,8 +101,8 @@
 
                     <div class="mt-6">
                         <button type="submit"
-                            class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg shadow-md border border-red-700"
-                            style="background-color: #DC2626; color: white;">
+                            class="w-full md:w-auto px-5 py-2 rounded-lg text-white"
+                            style="background-color: #DC2626;">
                             Save Prices
                         </button>
                     </div>

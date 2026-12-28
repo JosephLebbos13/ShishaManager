@@ -166,7 +166,7 @@
 
                                 <p class="mt-2 text-gray-300">
                                     Delivery:
-                                    {{ $order->has_delivery ? number_format($order->delivery_fee) . ' LBP' : 'No delivery' }}
+                                    {{ $order->has_delivery ? 'Long Distance' : 'No delivery' }}
                                 </p>
 
                                 <p class="font-bold mt-3 text-orange-400">
